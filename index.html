@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="https://lh3.googleusercontent.com/d/1SZutYyfSM38PE2aaiE3gNy5xlH5HwuJu">
+    <title>สร้าง QR Code สุดสวย</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap');
+        
+        :root {
+            --primary-color: #FF61D8;
+            --secondary-color: #7C4DFF;
+            --accent-color: #00D2FF;
+            --light-color: #FFEAFC;
+            --dark-color: #5A0087;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #FFF6FB 0%, #E6F8FF 100%);
+            font-family: 'Prompt', sans-serif;
+            color: #444;
+        }
+        
+        .rainbow-bg {
+            background: linear-gradient(45deg, 
+                rgba(255, 97, 216, 0.1),
+                rgba(124, 77, 255, 0.1), 
+                rgba(0, 210, 255, 0.1),
+                rgba(255, 234, 252, 0.1));
+            animation: rainbow-shift 15s infinite linear;
+        }
+        
+        @keyframes rainbow-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .color-picker::-webkit-color-swatch {
+            border: none;
+            border-radius: 50%;
+        }
+        
+        .color-picker::-moz-color-swatch {
+            border: none;
+            border-radius: 50%;
+        }
+        
+        .color-picker {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            background-color: transparent;
+        }
+        
+        .glow {
+            box-shadow: 0 0 15px rgba(255, 97, 216, 0.5);
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #FFF6FB;
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #FF61D8;
+            border-radius: 3px;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .gradient-border {
+            position: relative;
+            border-radius: 16px;
+            background: white;
+        }
+        
+        .gradient-border::before {
+            content: "";
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, 
+                var(--primary-color), 
+                var(--secondary-color), 
+                var(--accent-color), 
+                var(--primary-color));
+            border-radius: 18px;
+            z-index: -1;
+            animation: border-animation 4s linear infinite;
+        }
+        
+        @keyframes border-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .btn-gradient {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            transition: all 0.3s ease;
+        }
+        
+        .btn-gradient:hover {
+            background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+            transform: translateY(-2px);
+        }
+        
+        .input-focus {
+            transition: all 0.3s ease;
+        }
+        
+        .input-focus:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(124, 77, 255, 0.1);
+        }
+        
+        .tab-active {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+        
+        .qr-caption {
+            font-family: 'Prompt', sans-serif;
+            text-align: center;
+            margin-top: 10px;
+            font-weight: 500;
+            word-break: break-word;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <div class="container mx-auto px-4 py-12 max-w-6xl">
+        <!-- Header -->
+        <header class="mb-12 text-center">
+            <div class="flex items-center justify-center mb-2">
+                <!-- === ICON HAS BEEN CHANGED HERE === -->
+                <img src="https://lh3.googleusercontent.com/d/1SZutYyfSM38PE2aaiE3gNy5xlH5HwuJu" alt="Website Icon" class="w-12 h-12 mr-3">
+                <h1 class="text-4xl font-bold gradient-text">สร้าง QR Code สุดสวย</h1>
+            </div>
+            <p class="text-gray-600 max-w-2xl mx-auto">สร้าง QR Code สีสันสดใส พร้อมใส่โลโก้และข้อความที่เป็นเอกลักษณ์ของคุณ ใช้งานง่าย ดาวน์โหลดได้ทันที</p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Input Section -->
+            <div class="gradient-border p-6 shadow-xl">
+                <h2 class="text-xl font-semibold mb-6 flex items-center text-purple-700">
+                    <svg class="w-5 h-5 mr-2 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                    </svg>
+                    ใส่ข้อมูลของคุณ
+                </h2>
+                
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-600 mb-2">ประเภทข้อมูล</label>
+                    <div class="flex flex-wrap gap-2">
+                        <button id="urlBtn" class="px-4 py-2 rounded-lg bg-white hover:bg-pink-50 focus:outline-none focus:ring-2 focus:ring-pink-400 transition shadow-sm">เว็บไซต์</button>
+                        <button id="textBtn" class="px-4 py-2 rounded-lg bg-white hover:bg-pink-50 focus:outline-none focus:ring-2 focus:ring-pink-400 transition shadow-sm">ข้อความ</button>
+                        <button id="emailBtn" class="px-4 py-2 rounded-lg bg-white hover:bg-pink-50 focus:outline-none focus:ring-2 focus:ring-pink-400 transition shadow-sm">อีเมล</button>
+                        <button id="wifiBtn" class="px-4 py-2 rounded-lg bg-white hover:bg-pink-50 focus:outline-none focus:ring-2 focus:ring-pink-400 transition shadow-sm">Wi-Fi</button>
+                    </div>
+                </div>
+                
+                <div id="contentFields">
+                    <!-- URL Input (Default) -->
+                    <div id="urlField" class="mb-6">
+                        <label for="urlInput" class="block text-sm font-medium text-gray-600 mb-2">URL</label>
+                        <div class="relative">
+                            <input type="url" id="urlInput" placeholder="https://example.com" 
+                                class="w-full px-4 py-3 bg-white border border-pink-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-400 focus:border-transparent input-focus shadow-sm">
+                        </div>
+                    </div>
+                    
+                    <!-- Text Input (Hidden by default) -->
+                    <div id="textField" class="mb-6 hidden">
+                        <label for="textInput" class="block text-sm font-medium text-gray-600 mb-2">ข้อความ</label>
+                        <textarea id="textInput" rows="4" placeholder="ใส่ข้อความของคุณที่นี่" 
+                            class="w-full px-4 py-3 bg-white border border-pink-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-400 focus:border-transparent custom-scrollbar input-focus shadow-sm"></textarea>
+                    </div>
+                    
+                    <!-- Email Input (Hidden by default) -->
+                    <div id="emailField" class="mb-6 hidden">
+                        <label for="emailInput" class="block text-sm font-medium text-gray-600 mb-2">อีเมล</label>
+                        <input type="email" id="emailInput" placeholder="your@email.com" 
+                            class="w-full px-4 py-3 bg-white border border-pink-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-400 focus:border-transparent mb-3 input-focus shadow-sm">
+                        
+                        <label for="subjectInput" class="block text-sm font-medium text-gray-600 mb-2">หัวข้อ (ไม่บังคับ)</label>
+                        <input type="text" id="subjectInput" placeholder="หัวข้ออีเมล" 
+                            class="w-full px-4 py-3 bg-white border border-pink-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-400 focus:border-transparent mb-3 input-focus shadow-sm">
+                            
+                        <label for="emailBodyInput" class="block text-sm font-medium text-gray-600 mb-2">ข้อความ (ไม่บังคับ)</label>
+                        <textarea id="emailBodyInput" rows="3" placeholder="เนื้อหาอีเมล" 
+                            class="w-full px-4 py-3 bg-white border border-pink-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-400 focus:border-transparent custom-scrollbar input-focus shadow-sm"></textarea>
+                    </div>
+                    
+                    <!-- WiFi Input (Hidden by default) -->
+                    <div id="wifiField" class="mb-6 hidden">
+                        <label for="ssidInput" class="block text-sm font-medium text-gray-600 mb-2">ชื่อเครือข่าย (SSID)</label>
+                        <input type="text" id="ssidInput" placeholder="ชื่อ Wi-Fi" 
+                            class="w-full px-4 py-3 bg-white border border-pink-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-400 focus:border-transparent mb-3 input-focus shadow-sm">
+                        
+                        <label for="passwordInput" class="block text-sm font-medium text-gray-600 mb-2">รหัสผ่าน</label>
+                        <input type="text" id="passwordInput" placeholder="รหัสผ่าน Wi-Fi" 
+                            class="w-full px-4 py-3 bg-white border border-pink-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-400 focus:border-transparent mb-3 input-focus shadow-sm">
+                            
+                        <label class="block text-sm font-medium text-gray-600 mb-2">ประเภทการเข้ารหัส</label>
+                        <select id="encryptionInput" class="w-full px-4 py-3 bg-white border border-pink-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-400 focus:border-transparent input-focus shadow-sm">
+                            <option value="WPA">WPA/WPA2</option>
+                            <option value="WEP">WEP</option>
+                            <option value="nopass">ไม่มีรหัสผ่าน</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Caption Text Input (New) -->
+                <div class="mb-6">
+                    <label for="captionInput" class="block text-sm font-medium text-gray-600 mb-2 flex items-center">
+                        <svg class="w-4 h-4 mr-1 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        ข้อความใต้ QR Code
+                    </label>
+                    <input type="text" id="captionInput" placeholder="ใส่ข้อความที่ต้องการให้แสดงใต้ QR Code" 
+                        class="w-full px-4 py-3 bg-white border border-pink-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-400 focus:border-transparent input-focus shadow-sm">
+                    
+                    <div class="grid grid-cols-2 gap-4 mt-3">
+                        <div>
+                            <label for="captionFontSize" class="block text-sm font-medium text-gray-600 mb-2">ขนาดตัวอักษร</label>
+                            <div class="flex items-center">
+                                <input type="range" id="captionFontSize" min="12" max="32" value="18" step="1" 
+                                    class="w-full h-2 bg-pink-200 rounded-lg appearance-none cursor-pointer">
+                                <span id="captionFontSizeValue" class="ml-3 text-gray-600 w-12 text-right">18px</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="captionColorPicker" class="block text-sm font-medium text-gray-600 mb-2">สีข้อความ</label>
+                            <div class="flex items-center">
+                                <input type="color" id="captionColorPicker" value="#FF61D8" class="color-picker mr-3">
+                                <input type="text" id="captionColorText" value="#FF61D8" 
+                                    class="w-full px-3 py-2 bg-white border border-pink-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-400 focus:border-transparent input-focus shadow-sm">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h2 class="text-xl font-semibold mb-6 mt-8 flex items-center text-purple-700">
+                    <svg class="w-5 h-5 mr-2 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
+                    </svg>
+                    ปรับแต่ง QR Code
+                </h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-600 mb-2">สีหลัก</label>
+                        <div class="flex items-center">
+                            <input type="color" id="fgColorPicker" value="#FF61D8" class="color-picker mr-3">
+                            <input type="text" id="fgColorText" value="#FF61D8" 
+                                class="w-full px-3 py-2 bg-white border border-pink-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-400 focus:border-transparent input-focus shadow-sm">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-600 mb-2">สีพื้นหลัง</label>
+                        <div class="flex items-center">
+                            <input type="color" id="bgColorPicker" value="#FFFFFF" class="color-picker mr-3">
+                            <input type="text" id="bgColorText" value="#FFFFFF" 
+                                class="w-full px-3 py-2 bg-white border border-pink-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-400 focus:border-transparent input-focus shadow-sm">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-600 mb-2">ขนาด QR Code</label>
+                    <div class="flex items-center">
+                        <input type="range" id="sizeSlider" min="128" max="512" value="256" step="32" 
+                            class="w-full h-2 bg-pink-200 rounded-lg appearance-none cursor-pointer">
+                        <span id="sizeValue" class="ml-3 text-gray-600 w-12 text-right">256px</span>
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <label class="flex items-center text-sm font-medium text-gray-600 mb-2">
+                        <input type="checkbox" id="logoToggle" class="rounded text-pink-500 focus:ring-pink-400 mr-2">
+                        เพิ่มโลโก้ตรงกลาง
+                    </label>
+                    <div id="logoOptions" class="mt-3 hidden">
+                        <div class="p-4 bg-white border border-pink-100 rounded-lg shadow-sm">
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium text-gray-600 mb-2">อัปโหลดโลโก้</label>
+                                <input type="file" id="logoUpload" accept="image/*" class="block w-full text-sm text-gray-500
+                                    file:mr-4 file:py-2 file:px-4
+                                    file:rounded-lg file:border-0
+                                    file:text-sm file:font-semibold
+                                    file:bg-pink-50 file:text-pink-700
+                                    hover:file:bg-pink-100">
+                                <p class="mt-1 text-xs text-gray-500">รองรับไฟล์ PNG, JPG, SVG (ขนาดไม่เกิน 1MB)</p>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium text-gray-600 mb-2">ขนาดโลโก้ (% ของ QR Code)</label>
+                                <div class="flex items-center">
+                                    <input type="range" id="logoSizeSlider" min="10" max="30" value="20" step="1" 
+                                        class="w-full h-2 bg-pink-200 rounded-lg appearance-none cursor-pointer">
+                                    <span id="logoSizeValue" class="ml-3 text-gray-600 w-12 text-right">20%</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-center border-2 border-dashed border-pink-200 rounded-lg p-4 bg-pink-50">
+                                <div id="logoPreviewContainer" class="text-center">
+                                    <svg id="logoPlaceholder" class="mx-auto h-16 w-16 text-pink-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                    </svg>
+                                    <img id="logoPreview" class="mx-auto max-h-16 hidden" alt="โลโก้ตัวอย่าง">
+                                    <p class="mt-2 text-sm text-pink-400">ตัวอย่างโลโก้ของคุณ</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <label class="flex items-center text-sm font-medium text-gray-600 mb-2">
+                        <input type="checkbox" id="gradientToggle" class="rounded text-pink-500 focus:ring-pink-400 mr-2">
+                        ใช้สีไล่ระดับ (Gradient)
+                    </label>
+                    <div id="gradientOptions" class="mt-3 hidden">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-600 mb-2">สีเริ่มต้น</label>
+                                <div class="flex items-center">
+                                    <input type="color" id="gradientStartPicker" value="#FF61D8" class="color-picker mr-3">
+                                    <input type="text" id="gradientStartText" value="#FF61D8" 
+                                        class="w-full px-3 py-2 bg-white border border-pink-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-400 focus:border-transparent input-focus shadow-sm">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-600 mb-2">สีสิ้นสุด</label>
+                                <div class="flex items-center">
+                                    <input type="color" id="gradientEndPicker" value="#7C4DFF" class="color-picker mr-3">
+                                    <input type="text" id="gradientEndText" value="#7C4DFF" 
+                                        class="w-full px-3 py-2 bg-white border border-pink-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-400 focus:border-transparent input-focus shadow-sm">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <label class="block text-sm font-medium text-gray-600 mb-2">ทิศทางสีไล่ระดับ</label>
+                            <select id="gradientDirection" class="w-full px-3 py-2 bg-white border border-pink-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-400 focus:border-transparent input-focus shadow-sm">
+                                <option value="horizontal">แนวนอน</option>
+                                <option value="vertical">แนวตั้ง</option>
+                                <option value="diagonal">แนวทแยง</option>
+                                <option value="radial">วงกลม</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <button id="generateBtn" class="w-full py-3 px-6 btn-gradient text-white font-medium rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-400 focus:ring-opacity-50 transition transform hover:scale-[1.02] glow flex items-center justify-center">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                    สร้าง QR Code
+                </button>
+            </div>
+            
+            <!-- Preview Section -->
+            <div class="gradient-border p-6 shadow-xl flex flex-col">
+                <h2 class="text-xl font-semibold mb-6 flex items-center text-purple-700">
+                    <svg class="w-5 h-5 mr-2 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    ตัวอย่าง
+                </h2>
+                
+                <div class="flex-grow flex flex-col items-center justify-center">
+                    <div id="qrPreviewContainer" class="flex flex-col items-center justify-center mb-6 p-6 bg-white rounded-xl shadow-md">
+                        <div id="qrPlaceholder" class="w-64 h-64 flex items-center justify-center">
+                            <div class="text-center text-gray-400">
+                                <svg class="mx-auto h-16 w-16 text-pink-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h7v7H3V3zm2 2v3h3V5H5zm9-2h7v7h-7V3zm2 2v3h3V5h-3zM3 12h7v7H3v-7zm2 2v3h3v-3H5zm7-2h2v2h-2v-2zm0 4h2v3h2v-5h-4v2zm7 3h-3v2h5v-5h-2v3z"/>
+                                </svg>
+                                <p class="mt-2 text-sm">QR code ของคุณจะปรากฏที่นี่</p>
+                                <p class="text-xs mt-1">คลิก "สร้าง QR Code" เพื่อสร้าง</p>
+                            </div>
+                        </div>
+                        <div id="qrCodeContainer" class="relative hidden">
+                            <canvas id="qrcode"></canvas>
+                            <img id="qrLogo" class="absolute hidden" style="top: 50%; left: 50%; transform: translate(-50%, -50%);" alt="โลโก้">
+                        </div>
+                        <!-- Caption Text (New) -->
+                        <div id="qrCaptionContainer" class="hidden mt-4 w-full">
+                            <div id="qrCaption" class="qr-caption" style="color: #FF61D8; font-size: 18px;">ข้อความใต้ QR Code</div>
+                        </div>
+                    </div>
+                    
+                    <div id="downloadSection" class="w-full hidden">
+                        <div class="flex flex-col sm:flex-row gap-3 w-full">
+                            <button id="downloadPng" class="flex-1 py-3 px-4 bg-white hover:bg-pink-50 text-pink-600 font-medium rounded-lg border border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-400 focus:ring-opacity-50 transition flex items-center justify-center shadow-sm">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                                </svg>
+                                ดาวน์โหลด PNG
+                            </button>
+                            <button id="downloadSvg" class="flex-1 py-3 px-4 bg-white hover:bg-pink-50 text-pink-600 font-medium rounded-lg border border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-400 focus:ring-opacity-50 transition flex items-center justify-center shadow-sm">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                                </svg>
+                                ดาวน์โหลด SVG
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6 bg-white rounded-lg p-4 border border-pink-100 shadow-sm rainbow-bg">
+                    <h3 class="text-sm font-medium text-purple-700 mb-2 flex items-center">
+                        <svg class="w-4 h-4 mr-1 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        เคล็ดลับ
+                    </h3>
+                    <ul class="text-xs text-gray-600 space-y-1 list-disc pl-5">
+                        <li>ใช้สีเข้มสำหรับสีหลักและสีอ่อนสำหรับพื้นหลังเพื่อการสแกนที่ดีที่สุด</li>
+                        <li>ขนาดโลโก้ไม่ควรเกิน 30% ของ QR Code เพื่อให้สแกนได้ง่าย</li>
+                        <li>ทดสอบ QR code ของคุณกับอุปกรณ์หลายเครื่องก่อนเผยแพร่</li>
+                        <li>สีไล่ระดับสวยงาม แต่อาจทำให้บางแอปสแกนยากขึ้น</li>
+                        <li>เพิ่มข้อความใต้ QR Code เพื่อให้ผู้ใช้ทราบว่า QR นี้ใช้สำหรับอะไร</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Color Themes -->
+        <div class="mt-12">
+            <h2 class="text-xl font-semibold mb-6 flex items-center text-purple-700">
+                <svg class="w-5 h-5 mr-2 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
+                </svg>
+                ธีมสีสุดสวย
+            </h2>
+            
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                <button class="color-theme p-4 rounded-lg shadow-sm flex flex-col items-center transition transform hover:scale-105" 
+                    data-fg="#FF61D8" data-bg="#FFFFFF" data-start="#FF61D8" data-end="#7C4DFF" data-caption="#FF61D8">
+                    <div class="w-full h-12 mb-2 rounded-lg" style="background: linear-gradient(45deg, #FF61D8, #7C4DFF);"></div>
+                    <span class="text-xs font-medium">พาสเทลชมพู-ม่วง</span>
+                </button>
+                
+                <button class="color-theme p-4 rounded-lg shadow-sm flex flex-col items-center transition transform hover:scale-105" 
+                    data-fg="#00D2FF" data-bg="#FFFFFF" data-start="#00D2FF" data-end="#3A7BD5" data-caption="#00D2FF">
+                    <div class="w-full h-12 mb-2 rounded-lg" style="background: linear-gradient(45deg, #00D2FF, #3A7BD5);"></div>
+                    <span class="text-xs font-medium">ฟ้าทะเล</span>
+                </button>
+                
+                <button class="color-theme p-4 rounded-lg shadow-sm flex flex-col items-center transition transform hover:scale-105" 
+                    data-fg="#FF8C00" data-bg="#FFFFFF" data-start="#FF8C00" data-end="#FF5757" data-caption="#FF8C00">
+                    <div class="w-full h-12 mb-2 rounded-lg" style="background: linear-gradient(45deg, #FF8C00, #FF5757);"></div>
+                    <span class="text-xs font-medium">ส้มอาทิตย์ตก</span>
+                </button>
+                
+                <button class="color-theme p-4 rounded-lg shadow-sm flex flex-col items-center transition transform hover:scale-105" 
+                    data-fg="#11998E" data-bg="#FFFFFF" data-start="#11998E" data-end="#38EF7D" data-caption="#11998E">
+                    <div class="w-full h-12 mb-2 rounded-lg" style="background: linear-gradient(45deg, #11998E, #38EF7D);"></div>
+                    <span class="text-xs font-medium">เขียวมรกต</span>
+                </button>
+                
+                <button class="color-theme p-4 rounded-lg shadow-sm flex flex-col items-center transition transform hover:scale-105" 
+                    data-fg="#8E2DE2" data-bg="#FFFFFF" data-start="#8E2DE2" data-end="#4A00E0" data-caption="#8E2DE2">
+                    <div class="w-full h-12 mb-2 rounded-lg" style="background: linear-gradient(45deg, #8E2DE2, #4A00E0);"></div>
+                    <span class="text-xs font-medium">ม่วงเข้ม</span>
+                </button>
+                
+                <button class="color-theme p-4 rounded-lg shadow-sm flex flex-col items-center transition transform hover:scale-105" 
+                    data-fg="#F953C6" data-bg="#FFFFFF" data-start="#F953C6" data-end="#B91D73" data-caption="#F953C6">
+                    <div class="w-full h-12 mb-2 rounded-lg" style="background: linear-gradient(45deg, #F953C6, #B91D73);"></div>
+                    <span class="text-xs font-medium">ชมพูสดใส</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Recently Generated -->
+        <div class="mt-12">
+            <h2 class="text-xl font-semibold mb-6 flex items-center text-purple-700">
+                <svg class="w-5 h-5 mr-2 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                สร้างล่าสุด
+            </h2>
+            
+            <div id="recentQRCodes" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                <div class="bg-white rounded-lg p-3 border border-pink-100 shadow-sm opacity-50">
+                    <div class="aspect-square bg-pink-50 rounded mb-2 flex items-center justify-center">
+                        <svg class="w-8 h-8 text-pink-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h7v7H3V3zm2 2v3h3V5H5zm9-2h7v7h-7V3zm2 2v3h3V5h-3zM3 12h7v7H3v-7zm2 2v3h3v-3H5zm7-2h2v2h-2v-2zm0 4h2v3h2v-5h-4v2zm7 3h-3v2h5v-5h-2v3z"/>
+                        </svg>
+                    </div>
+                    <div class="h-2 bg-pink-100 rounded w-3/4 mb-1"></div>
+                    <div class="h-2 bg-pink-100 rounded w-1/2"></div>
+                </div>
+                <!-- Repeat placeholder for visual effect -->
+                <div class="bg-white rounded-lg p-3 border border-pink-100 shadow-sm opacity-30">
+                    <div class="aspect-square bg-pink-50 rounded mb-2"></div>
+                    <div class="h-2 bg-pink-100 rounded w-3/4 mb-1"></div>
+                    <div class="h-2 bg-pink-100 rounded w-1/2"></div>
+                </div>
+                <div class="bg-white rounded-lg p-3 border border-pink-100 shadow-sm opacity-20">
+                    <div class="aspect-square bg-pink-50 rounded mb-2"></div>
+                    <div class="h-2 bg-pink-100 rounded w-3/4 mb-1"></div>
+                    <div class="h-2 bg-pink-100 rounded w-1/2"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Content type switching
+            const contentTypes = ['url', 'text', 'email', 'wifi'];
+            const typeButtons = contentTypes.map(type => document.getElementById(`${type}Btn`));
+            const typeFields = contentTypes.map(type => document.getElementById(`${type}Field`));
+            
+            typeButtons.forEach((button, index) => {
+                button.addEventListener('click', () => {
+                    // Update active button
+                    typeButtons.forEach(btn => btn.classList.remove('tab-active'));
+                    button.classList.add('tab-active');
+                    
+                    // Show/hide appropriate fields
+                    typeFields.forEach((field, i) => {
+                        field.classList.toggle('hidden', i !== index);
+                    });
+                });
+            });
+            
+            // Color picker synchronization
+            const fgColorPicker = document.getElementById('fgColorPicker');
+            const fgColorText = document.getElementById('fgColorText');
+            const bgColorPicker = document.getElementById('bgColorPicker');
+            const bgColorText = document.getElementById('bgColorText');
+            
+            fgColorPicker.addEventListener('input', () => {
+                fgColorText.value = fgColorPicker.value;
+            });
+            
+            fgColorText.addEventListener('input', () => {
+                fgColorPicker.value = fgColorText.value;
+            });
+            
+            bgColorPicker.addEventListener('input', () => {
+                bgColorText.value = bgColorPicker.value;
+            });
+            
+            bgColorText.addEventListener('input', () => {
+                bgColorPicker.value = bgColorText.value;
+            });
+            
+            // Caption color picker synchronization
+            const captionColorPicker = document.getElementById('captionColorPicker');
+            const captionColorText = document.getElementById('captionColorText');
+            
+            captionColorPicker.addEventListener('input', () => {
+                captionColorText.value = captionColorPicker.value;
+                updateCaptionPreview();
+            });
+            
+            captionColorText.addEventListener('input', () => {
+                captionColorPicker.value = captionColorText.value;
+                updateCaptionPreview();
+            });
+            
+            // Caption font size slider
+            const captionFontSize = document.getElementById('captionFontSize');
+            const captionFontSizeValue = document.getElementById('captionFontSizeValue');
+            
+            captionFontSize.addEventListener('input', () => {
+                captionFontSizeValue.textContent = `${captionFontSize.value}px`;
+                updateCaptionPreview();
+            });
+            
+            // Caption input
+            const captionInput = document.getElementById('captionInput');
+            captionInput.addEventListener('input', updateCaptionPreview);
+            
+            function updateCaptionPreview() {
+                const caption = document.getElementById('qrCaption');
+                caption.textContent = captionInput.value || 'ข้อความใต้ QR Code';
+                caption.style.color = captionColorPicker.value;
+                caption.style.fontSize = `${captionFontSize.value}px`;
+            }
+            
+            // Gradient color picker synchronization
+            const gradientStartPicker = document.getElementById('gradientStartPicker');
+            const gradientStartText = document.getElementById('gradientStartText');
+            const gradientEndPicker = document.getElementById('gradientEndPicker');
+            const gradientEndText = document.getElementById('gradientEndText');
+            
+            gradientStartPicker.addEventListener('input', () => {
+                gradientStartText.value = gradientStartPicker.value;
+            });
+            
+            gradientStartText.addEventListener('input', () => {
+                gradientStartPicker.value = gradientStartText.value;
+            });
+            
+            gradientEndPicker.addEventListener('input', () => {
+                gradientEndText.value = gradientEndPicker.value;
+            });
+            
+            gradientEndText.addEventListener('input', () => {
+                gradientEndPicker.value = gradientEndText.value;
+            });
+            
+            // Size slider
+            const sizeSlider = document.getElementById('sizeSlider');
+            const sizeValue = document.getElementById('sizeValue');
+            
+            sizeSlider.addEventListener('input', () => {
+                sizeValue.textContent = `${sizeSlider.value}px`;
+            });
+            
+            // Logo size slider
+            const logoSizeSlider = document.getElementById('logoSizeSlider');
+            const logoSizeValue = document.getElementById('logoSizeValue');
+            
+            logoSizeSlider.addEventListener('input', () => {
+                logoSizeValue.textContent = `${logoSizeSlider.value}%`;
+            });
+            
+            // Logo toggle
+            const logoToggle = document.getElementById('logoToggle');
+            const logoOptions = document.getElementById('logoOptions');
+            
+            logoToggle.addEventListener('change', () => {
+                logoOptions.classList.toggle('hidden', !logoToggle.checked);
+            });
+            
+            // Gradient toggle
+            const gradientToggle = document.getElementById('gradientToggle');
+            const gradientOptions = document.getElementById('gradientOptions');
+            
+            gradientToggle.addEventListener('change', () => {
+                gradientOptions.classList.toggle('hidden', !gradientToggle.checked);
+            });
+            
+            // Logo upload and preview
+            const logoUpload = document.getElementById('logoUpload');
+            const logoPreview = document.getElementById('logoPreview');
+            const logoPlaceholder = document.getElementById('logoPlaceholder');
+            let logoFile = null;
+            
+            logoUpload.addEventListener('change', function() {
+                const file = this.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        logoPreview.src = e.target.result;
+                        logoPreview.classList.remove('hidden');
+                        logoPlaceholder.classList.add('hidden');
+                        logoFile = e.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+            
+            // Color themes
+            const colorThemes = document.querySelectorAll('.color-theme');
+            
+            colorThemes.forEach(theme => {
+                theme.addEventListener('click', () => {
+                    const fg = theme.dataset.fg;
+                    const bg = theme.dataset.bg;
+                    const start = theme.dataset.start;
+                    const end = theme.dataset.end;
+                    const caption = theme.dataset.caption;
+                    
+                    fgColorPicker.value = fg;
+                    fgColorText.value = fg;
+                    bgColorPicker.value = bg;
+                    bgColorText.value = bg;
+                    gradientStartPicker.value = start;
+                    gradientStartText.value = start;
+                    gradientEndPicker.value = end;
+                    gradientEndText.value = end;
+                    captionColorPicker.value = caption;
+                    captionColorText.value = caption;
+                    
+                    gradientToggle.checked = true;
+                    gradientOptions.classList.remove('hidden');
+                    
+                    updateCaptionPreview();
+                });
+            });
+            
+            // Generate QR code
+            const generateBtn = document.getElementById('generateBtn');
+            const qrcode = document.getElementById('qrcode');
+            const qrPlaceholder = document.getElementById('qrPlaceholder');
+            const qrCodeContainer = document.getElementById('qrCodeContainer');
+            const qrLogo = document.getElementById('qrLogo');
+            const downloadSection = document.getElementById('downloadSection');
+            const qrPreviewContainer = document.getElementById('qrPreviewContainer');
+            const qrCaptionContainer = document.getElementById('qrCaptionContainer');
+            
+            generateBtn.addEventListener('click', generateQRCode);
+            
+            function generateQRCode() {
+                // Get active content type
+                const activeTypeIndex = typeButtons.findIndex(btn => 
+                    btn.classList.contains('tab-active'));
+                const activeType = contentTypes[activeTypeIndex !== -1 ? activeTypeIndex : 0];
+                
+                // Get content based on type
+                let content = '';
+                switch(activeType) {
+                    case 'url':
+                        content = document.getElementById('urlInput').value || 'https://example.com';
+                        break;
+                    case 'text':
+                        content = document.getElementById('textInput').value || 'ตัวอย่างข้อความ';
+                        break;
+                    case 'email':
+                        const email = document.getElementById('emailInput').value || 'example@example.com';
+                        const subject = document.getElementById('subjectInput').value;
+                        const body = document.getElementById('emailBodyInput').value;
+                        content = `mailto:${email}`;
+                        if (subject) content += `?subject=${encodeURIComponent(subject)}`;
+                        if (body) content += `${subject ? '&' : '?'}body=${encodeURIComponent(body)}`;
+                        break;
+                    case 'wifi':
+                        const ssid = document.getElementById('ssidInput').value || 'ชื่อ Wi-Fi';
+                        const password = document.getElementById('passwordInput').value;
+                        const encryption = document.getElementById('encryptionInput').value;
+                        content = `WIFI:S:${ssid};T:${encryption};P:${password};;`;
+                        break;
+                }
+                
+                // Get options
+                const size = parseInt(sizeSlider.value);
+                let fgColor = fgColorPicker.value;
+                const bgColor = bgColorPicker.value;
+                const includeMargin = true;
+                const useGradient = gradientToggle.checked;
+                const useLogo = logoToggle.checked && logoFile;
+                
+                // Hide placeholder and show QR code container
+                qrPlaceholder.classList.add('hidden');
+                qrCodeContainer.classList.remove('hidden');
+                
+                // Show caption container if there's caption text
+                const captionText = captionInput.value;
+                if (captionText) {
+                    qrCaptionContainer.classList.remove('hidden');
+                    document.getElementById('qrCaption').textContent = captionText;
+                    document.getElementById('qrCaption').style.color = captionColorPicker.value;
+                    document.getElementById('qrCaption').style.fontSize = `${captionFontSize.value}px`;
+                } else {
+                    qrCaptionContainer.classList.add('hidden');
+                }
+                
+                // Generate QR code
+                if (useGradient) {
+                    // For gradient QR codes, we'll use a solid color first and apply gradient later
+                    fgColor = gradientStartPicker.value;
+                }
+                
+                QRCode.toCanvas(qrcode, content, {
+                    width: size,
+                    color: {
+                        dark: fgColor,
+                        light: bgColor
+                    },
+                    margin: includeMargin ? 4 : 0,
+                    errorCorrectionLevel: 'H' // Use high error correction for logo
+                }, function(error) {
+                    if (error) console.error(error);
+                    
+                    // Update preview container background
+                    qrPreviewContainer.style.backgroundColor = bgColor;
+                    
+                    // Apply gradient if selected
+                    if (useGradient) {
+                        applyGradientToQRCode(qrcode, 
+                            gradientStartPicker.value, 
+                            gradientEndPicker.value, 
+                            document.getElementById('gradientDirection').value);
+                    }
+                    
+                    // Add logo if selected
+                    if (useLogo) {
+                        addLogoToQRCode(qrcode, logoFile);
+                    } else {
+                        qrLogo.classList.add('hidden');
+                    }
+                    
+                    // Show download section
+                    downloadSection.classList.remove('hidden');
+                });
+                
+                // Add animation effect
+                qrPreviewContainer.classList.add('scale-105');
+                setTimeout(() => {
+                    qrPreviewContainer.classList.remove('scale-105');
+                }, 200);
+            }
+            
+            function applyGradientToQRCode(canvas, startColor, endColor, direction) {
+                const ctx = canvas.getContext('2d');
+                const width = canvas.width;
+                const height = canvas.height;
+                
+                // Save the QR code data
+                const qrData = ctx.getImageData(0, 0, width, height);
+                
+                // Create gradient
+                let gradient;
+                switch(direction) {
+                    case 'horizontal':
+                        gradient = ctx.createLinearGradient(0, 0, width, 0);
+                        break;
+                    case 'vertical':
+                        gradient = ctx.createLinearGradient(0, 0, 0, height);
+                        break;
+                    case 'diagonal':
+                        gradient = ctx.createLinearGradient(0, 0, width, height);
+                        break;
+                    case 'radial':
+                        gradient = ctx.createRadialGradient(
+                            width/2, height/2, 0, 
+                            width/2, height/2, width/2
+                        );
+                        break;
+                    default:
+                        gradient = ctx.createLinearGradient(0, 0, width, height);
+                }
+                
+                gradient.addColorStop(0, startColor);
+                gradient.addColorStop(1, endColor);
+                
+                // Clear canvas
+                ctx.clearRect(0, 0, width, height);
+                
+                // Fill with gradient
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, width, height);
+                
+                // Apply QR code as mask
+                ctx.globalCompositeOperation = 'destination-in';
+                ctx.putImageData(qrData, 0, 0);
+                
+                // Reset composite operation
+                ctx.globalCompositeOperation = 'source-over';
+            }
+            
+            function addLogoToQRCode(canvas, logoSrc) {
+                const logoSize = parseInt(logoSizeSlider.value) / 100; // Convert percentage to decimal
+                const qrSize = canvas.width;
+                const logoWidth = qrSize * logoSize;
+                
+                // Set logo image
+                qrLogo.src = logoSrc;
+                qrLogo.width = logoWidth;
+                qrLogo.height = logoWidth;
+                qrLogo.classList.remove('hidden');
+                
+                // Add white background behind logo for better visibility
+                const ctx = canvas.getContext('2d');
+                const centerPos = qrSize / 2;
+                const logoHalfWidth = logoWidth / 2;
+                
+                ctx.fillStyle = 'white';
+                ctx.fillRect(
+                    centerPos - logoHalfWidth - 5, 
+                    centerPos - logoHalfWidth - 5, 
+                    logoWidth + 10, 
+                    logoWidth + 10
+                );
+            }
+            
+            // Download functionality
+            const downloadPng = document.getElementById('downloadPng');
+            const downloadSvg = document.getElementById('downloadSvg');
+            
+            downloadPng.addEventListener('click', () => {
+                if (qrCodeContainer.classList.contains('hidden')) return;
+                
+                // Create a temporary canvas to combine QR code and logo
+                const tempCanvas = document.createElement('canvas');
+                const qrSize = qrcode.width;
+                
+                // Get caption height if visible
+                let captionHeight = 0;
+                let captionText = '';
+                let captionColor = '';
+                let captionFontSizeVal = 18;
+                
+                if (!qrCaptionContainer.classList.contains('hidden')) {
+                    captionText = document.getElementById('qrCaption').textContent;
+                    captionColor = captionColorPicker.value;
+                    captionFontSizeVal = parseInt(captionFontSize.value);
+                    captionHeight = captionFontSizeVal + 20; // Add some padding
+                }
+                
+                // Set canvas size to include caption if needed
+                tempCanvas.width = qrSize;
+                tempCanvas.height = qrSize + captionHeight;
+                
+                const ctx = tempCanvas.getContext('2d');
+                
+                // Fill background
+                ctx.fillStyle = bgColorPicker.value;
+                ctx.fillRect(0, 0, tempCanvas.width, tempCanvas.height);
+                
+                // Draw QR code
+                ctx.drawImage(qrcode, 0, 0);
+                
+                // Draw logo if visible
+                if (!qrLogo.classList.contains('hidden')) {
+                    const logoWidth = qrLogo.width;
+                    const centerPos = qrSize / 2;
+                    const logoHalfWidth = logoWidth / 2;
+                    
+                    ctx.drawImage(
+                        qrLogo, 
+                        centerPos - logoHalfWidth,
+                        centerPos - logoHalfWidth,
+                        logoWidth,
+                        logoWidth
+                    );
+                }
+                
+                // Draw caption if visible
+                if (captionText) {
+                    ctx.font = `${captionFontSizeVal}px 'Prompt', sans-serif`;
+                    ctx.fillStyle = captionColor;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'top';
+                    ctx.fillText(captionText, qrSize / 2, qrSize + 10);
+                }
+                
+                // Create download link
+                const link = document.createElement('a');
+                link.download = 'qrcode.png';
+                link.href = tempCanvas.toDataURL('image/png');
+                link.click();
+            });
+            
+            downloadSvg.addEventListener('click', () => {
+                if (qrCodeContainer.classList.contains('hidden')) return;
+                
+                // In a real application, we would convert to SVG
+                // This is a simplified version
+                alert('ฟังก์ชันดาวน์โหลด SVG จะถูกใช้งานในแอปพลิเคชันจริง');
+            });
+            
+            // Set URL as default active type
+            document.getElementById('urlBtn').click();
+        });
+    </script>
+</body>
+</html>
